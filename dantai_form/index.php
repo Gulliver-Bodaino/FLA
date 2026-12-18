@@ -198,9 +198,6 @@ $check = $data['check'] ?? '';
 					<button type="submit" class="next_btn">確認画面</button>
 				</div>
 
-				<!--全ページカウンター--> 
-				<img src="http://www.flanet.jp/daycount11/daycount.cgi?gif" width="0" height="0" border="0" alt="all"> <img src="http://www.flanet.jp/daycount11/daycount.cgi?today" width="0" height="0" border="0" alt="today"> <img src="http://www.flanet.jp/daycount11/daycount.cgi?yes" width="0" height="0" border="0" alt="yes"> 
-				<!---->
 				<!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/19079641r"></script><noscript><a href="//xa.shinobi.jp/bin/gg?19079641r" target="_blank"><img src="//xa.shinobi.jp/bin/ll?19079641r" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
 </form>
 <div id="footer">

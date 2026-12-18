@@ -1,7 +1,5 @@
 @charset "utf-8";
 /* Inpage Common-----------------------------------------------------------------------------*/
-.link_btn{font-size:18px;color:#fff;line-height:100%;text-decoration:none;margin:0 10px 10px 10px;padding:10px 70px;border:none;display:inline-block;background:#949494 url(../../img/link_btn_img.png) no-repeat 97% 50%;cursor:pointer;}
-.link_btn:hover{text-decoration:none;background-color:#ccc;}
 .btn_link{margin-bottom:-1px;overflow:visible;}
 .btn_link li{text-align:center;margin-right:3px;width:364px;float:left;/* width:49.5%;margin-right:0.5%;*/ display: flex; margin-bottom: 0;}
 .btn_link li sup{display: contents;}
@@ -107,7 +105,6 @@ sub{top:.5ex;}
 /* list start */
 .maru_list li{line-height:130%;margin-bottom:20px;padding:0 0 20px 18px;border-bottom:1px dotted #ff6b00;background:url(../../img/maru_list.gif) no-repeat 0 2px;}
 .maru_list li:first-child{padding-top:20px;border-top:1px dotted #ff6b00;background:url(../../img/maru_list.gif) no-repeat 0 25px;}
-.end_page_link li{margin-bottom:13px;padding:0 0 0 11px;width:150px;background:url(../../img/sankaku01.gif) no-repeat 0 5px;float:left;}
 /* 2019.2追加css---------------------------------------------------------------------------- */
 /* st */
 .copy{font-size:24px;font-weight:bold;color:#ff6b00;line-height:1.5;margin-bottom:20px;margin-top:40px;}

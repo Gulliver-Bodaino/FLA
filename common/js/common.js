@@ -9,11 +9,8 @@
 	}
 })(
 	//ここにインポートのjsファイルを追加
-	'jquery.js', 
-	'scrollsmoothly.js',
-	'jQueryAutoHeight.js',
-	'jquery.rwdImageMaps.min.js',
-	'init.js'
+'init.js',
+'scroll.js'
 );
 
 //URLdecode ※以下は触らないで下さい。
