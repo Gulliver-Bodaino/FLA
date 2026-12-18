@@ -472,6 +472,53 @@
 	display: none;
 }
 
+
+
+
+
+.slider { max-width: 608px; margin: 0 auto; }
+
+.slider__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slider__list li {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;              /* 非表示中はクリック・ホバー・Tabを受けない */
+  transition: opacity 1s ease, visibility 0s linear 1s;
+}
+
+/* 表示中のスライド */
+.slider__list li.is-active {
+  position: relative;              /* 高さ確保 */
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+  transition: opacity 1s ease, visibility 0s;
+}
+
+.slider__list img { display: block; width: 100%; height: auto; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @media (max-width: 800px){
 
 	.none_w800{
