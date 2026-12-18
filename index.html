@@ -8,12 +8,10 @@
 <meta name="keywords" content="食,資格,【公式】,健康経営" />
 <title>食生活アドバイザー®【公式HP】</title>
 <link rel="stylesheet" type="text/css" href="common/css/import.css" media="all" />
-<link rel="stylesheet" type="text/css" href="./common/css/add_style.css?v_20260612" media="all" />
+<link rel="stylesheet" type="text/css" href="./common/css/add_style.css?v_20261216" media="all" />
 <link rel="stylesheet" type="text/css" href="./common/css/inpage.css?v_20260715">
 <script type="text/javascript" src="common/js/common.js" charset="utf-8"></script>
-<script type="text/javascript" src="common/js/jquery.bxslider.min.js"></script>
-<link href="common/css/jquery.bxslider.css" rel="stylesheet" />
-<script type="text/javascript" src="common/js/top.js" charset="utf-8"></script>
+
 <script type="text/javascript">
 if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('Android') > 0) {
 	    document.write('<meta name="viewport" content="width=device-width,initial-scale=1.0">');
@@ -21,6 +19,36 @@ if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('
 	    document.write('<meta name="viewport" content="width=960, maximum-scale=1, user-scalable=0, user-scalable=yes">');
 }
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var list = document.querySelector('.slider__list');
+  if (!list) return;
+
+  var items = list.children;
+  var count = items.length;
+  if (count < 2) { if (count === 1) items[0].classList.add('is-active'); return; }
+
+  var interval = 6000;   // 切り替え間隔(ミリ秒)
+  var index = 0, timer;
+
+  items[0].classList.add('is-active');
+
+  function show(i) {
+    items[index].classList.remove('is-active');
+    index = (i + count) % count;       // 最後の次は1枚目へ
+    items[index].classList.add('is-active');
+  }
+  function start() { stop(); timer = setInterval(function () { show(index + 1); }, interval); }
+  function stop()  { clearInterval(timer); }
+
+  start();
+  list.addEventListener('mouseenter', stop);
+  list.addEventListener('mouseleave', start);
+});
+</script>
+
+
 </head>
 <body>
 <div id="wrapper"><a name="page_top" id="page_top"></a>
@@ -32,86 +60,92 @@ if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('
  </div>
  <!-- header end -->
 
+
+ 
+
+
  <!-- top_main start -->
- <div id="top_main" class="cont_flex">
-  <ul class="bxslider" id="main-vis">
+  <div class="cont_flex">
+    <div class="slider">
+      <ul class="slider__list">
 
-    <!--　試験期間あり start -->
-    <li><a href="./juken/"><img src="./img/top/main_img01.jpg" alt="個人受験　食生活のライセンス | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="./dantai/"><img src="./img/top/main_img02.jpg" alt="団体受験『一括受験』 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="./shoseki/"><img src="./img/top/main_img04.jpg" alt="書籍　『食生活学』のバイブル | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
+      <!--　試験期間あり start -->
+      <li><a href="./pdf/20261216_maintenance.pdf" target="_blank"><img src="./img/top/20261026_maintenance.png" alt="サーバーメンテナンス中のお申し込みを中止しております | FLAネットワーク協会"></a></li>
 
-    <!-- 一時停止
-    <li><a href="./pdf/20261026_maintenance.pdf" target="_blank"><img src="./img/top/20261026_maintenance.png" alt="サーバーメンテナンス中のお申し込みを中止しております | FLAネットワーク協会" class="js_hvr-btn"></a></li>
-    <li><a href="./shoseki/past.html" target="_blank"><img src="./img/top/20261002_lastspurt.jpg" alt="検定に向けたラストスパートに | FLAネットワーク協会" class="js_hvr-btn"></a></li>
-    <li><img src="./img/top/20260907_1stgrade.png" alt="食アド1級に挑戦します！ | FLAネットワーク協会" class="js_hvr-btn"></li>
-    <li><a href="https://shoku-ad.jp/kentei1/" target="_blank"><img src="./img/top/20260303_1stgrade.jpg" alt="食生活アドバイザー刷新 1級検定創設 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="https://shoku-ad.jp/renewal/" target="_blank"><img src="./img/top/20260202_juken.png" alt="食生活アドバイザー刷新 食生活学への挑戦 受験しやすくなりました | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="./shoseki/" target="_blank"><img src="./img/top/20260318_combination.jpg" alt="合格目指すならこの2セットで決まり、最強コンビ | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="https://shoku-ad.jp/new-talk/" target="_blank"><img src="./img/top/20260209_talk.jpg" alt="澤 穂希の食アド(R)トーク | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="./pass"><img src="./img/top/main_img03.jpg" alt="合格講座　効率派の『速習コース』じっくり派の『通学コース』 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="./shoseki/past.html"><img src="./img/top/main_img05.jpg" alt="対策問題集　合格への『パスポート』 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="./academy/"><img src="./img/top/main_img06.jpg" alt="食アドAcademy　『食生活の知識』をさらに高めたい方へ | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    -->
-    
-    <!--　試験期間あり start -->
+      <!-- 一時停止
+      <li><a href="./juken/"><img src="./img/top/main_img01.jpg" alt="個人受験　食生活のライセンス | FLAネットワーク協会"></a></li>
+      <li><a href="./dantai/"><img src="./img/top/main_img02.jpg" alt="団体受験『一括受験』 | FLAネットワーク協会"></a></li>
+      <li><a href="./shoseki/"><img src="./img/top/main_img04.jpg" alt="書籍　『食生活学』のバイブル | FLAネットワーク協会"></a></li>
+      <li><a href="./shoseki/past.html" target="_blank"><img src="./img/top/20261002_lastspurt.jpg" alt="検定に向けたラストスパートに | FLAネットワーク協会"></a></li>
+      <li><img src="./img/top/20260907_1stgrade.png" alt="食アド1級に挑戦します！ | FLAネットワーク協会"></li>
+      <li><a href="https://shoku-ad.jp/kentei1/" target="_blank"><img src="./img/top/20260303_1stgrade.jpg" alt="食生活アドバイザー刷新 1級検定創設 | FLAネットワーク協会" /></a></li>
+      <li><a href="https://shoku-ad.jp/renewal/" target="_blank"><img src="./img/top/20260202_juken.png" alt="食生活アドバイザー刷新 食生活学への挑戦 受験しやすくなりました | FLAネットワーク協会" /></a></li>
+      <li><a href="./shoseki/" target="_blank"><img src="./img/top/20260318_combination.jpg" alt="合格目指すならこの2セットで決まり、最強コンビ | FLAネットワーク協会" /></a></li>
+      <li><a href="https://shoku-ad.jp/new-talk/" target="_blank"><img src="./img/top/20260209_talk.jpg" alt="澤 穂希の食アド(R)トーク | FLAネットワーク協会" /></a></li>
+      <li><a href="./pass"><img src="./img/top/main_img03.jpg" alt="合格講座　効率派の『速習コース』じっくり派の『通学コース』 | FLAネットワーク協会" /></a></li>
+      <li><a href="./shoseki/past.html"><img src="./img/top/main_img05.jpg" alt="対策問題集　合格への『パスポート』 | FLAネットワーク協会" /></a></li>
+      <li><a href="./academy/"><img src="./img/top/main_img06.jpg" alt="食アドAcademy　『食生活の知識』をさらに高めたい方へ | FLAネットワーク協会" /></a></li>
+      -->
+      
+      <!--　試験期間あり start -->
 
-   <!--
-    20261215
-    <li><img src="./img/top/20261126_gouhi.png" alt="合否通知について 合否通知は12月15日(火) 発送いたします | FLAネットワーク協会" class="js_hvr-btn"></li>
-    20261016
-    <li><a href="./juken/" target="_blank"><img src="./img/top/20261008_moushikomi.png" alt="食生活アドバイザー🄬 第56回11月検定 受験申込み 10/5(月)締め切りました | FLAネットワーク協会" class="js_hvr-btn"></a></li>
-    20261008
-    <li><a href="./juken/" target="_blank"><img src="./img/top/20260925_credit.png" alt="10/5(月) クレジットカード 出願締切日 | FLAネットワーク協会" class="js_hvr-btn"></a></li>
-    <li><a href="./juken/" target="_blank"><img src="./img/top/20260925_haraikomi.png" alt="払込取扱票によるお申し込みは終了しました。 | FLAネットワーク協会" class="js_hvr-btn"></a></li>
-    20260914
-    <li><a href="./juken/" target="_blank"><img src="./img/top/20260901_haraikomi.png" alt="払込取扱票請求 締切間近 9/14(月)16:00まで" class="js_hvr-btn"></a></li>
-    202600901
-    <li><a href="./juken/" target="_blank"><img src="./img/top/20260730_moushikomi.png" alt="食アド® 第56回11月検定 受験申込み受付中" class="js_hvr-btn"></a></li>
-    20260820
-    <li><a href="./pdf/20260803_toriatukaihyou.pdf" target="_blank"><img src="./img/top/20260803_toriatukaihyou.png" alt="専用のらい込取扱票は8月下旬より発送いたします。 | FLAネットワーク協会" class="js_hvr-btn"></a></li>
-    202608
-    <li><img src="./img/top/20260721_gouhi.png" alt="食アド® 料理academy 2026.07.11(土)東京開催 | FLAネットワーク協会" class="js_hvr-btn"></li>
-    20260709
-    <li><a href="https://shoku-ad.jp/schedule/" target="_blank"><img src="./img/top/20260608_Academy.jpg" alt="食アド® 料理academy 2026.07.11(土)東京開催 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    20260629
-    <li><a href="https://shoku-ad.jp/loadmap1/" target="_blank"><img src="./img/top/20260313_1kyu_road.png" alt="食アド®1級合格の道のり | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    20260601
-    <li><a href="./pdf/20260519_moushikomi.pdf" target="_blank"><img src="./img/top/20260519_moushikomi_1.png" alt="受験申込み 5/15(金)締め切りました | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    20260403
-    <li><a href="https://shoku-ad.jp/schedule/" target="_blank"><img src="./img/top/20260122_hA_Academy_202604.jpg" alt="食アド® 料理academy | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    20260303
-    <li><a href="./juken/" target="_blank"><img src="./img/top/20260202_moushikomi.png" alt="食生活アドバイザー刷新 1級検定創設 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    20251125
-    <li><a href="./shoseki/past.html"><img src="img/top/20251007_kakomon.jpg" alt="科目別過去問題集で合格率アップ | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="https://shoku-ad.jp/kentei1/" target="_blank"><img src="img/top/20250626_kentei.png" alt="食生活アドバイザー1級 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    20251014
-    <li><a href="./juken/"><img src="img/top/20251007_moushikomi.jpg" alt="10/6(月) クレジットカード 出願締切日 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    20251007
-    <li><a href="./pass/"><img src="img/top/20250908_item.jpg" alt="合格のための３アイテム | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="./juken/"><img src="img/top/20250926_main_credit.jpg" alt="10/6(月) クレジットカード 出願締切日 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="./gansho/"><img src="img/top/main_test30.jpg" alt="払込取扱票によるお申込みは終了しました。 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    20250916
-    <li><a href="./gansho/"><img src="img/top/20250902_gansyo.jpg" alt="食生活アドバイザー🄬 第54回11月検定 願書請求締切間近 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><a href="./juken/"><img src="img/top/20250729_juken.jpg" alt="食生活アドバイザー🄬 第54回11月検定 受験申込受付開始 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    20250908 <li><a href="https://shoku-ad.jp/schedule/" target="_blank"><img src="img/top/semi202507_9event4.jpg" alt="食アド 夏季・秋季イベント情報" class="js_hvr-btn" /></a></li>
-    <li><a href="./gansho/"><img src="img/top/20250729_gansyo.jpg" alt="食生活アドバイザー🄬 第54回11月検定 願書請求受付開始 | FLAネットワーク協会" class="js_hvr-btn" /></a></li>
-    <li><img src="img/top/20250715_gouhi.jpg" alt="合否通知の未着問い合わせ期間は7/28(月)・7/29(火)発送いたします。" class="js_hvr-btn" /></li>
-    <li><a href="/juken/index.html" target="_blank"><img src="img/top/20250624_gouhi.jpg" alt="合否通知については2025.7.14発送いたします。" class="js_hvr-btn" /></a></li>
-    <li><a href="./juken/" target="_blank"><img src="img/top/main_test72.jpg" alt="食生活アドバイザー 第53回6月検定受験申込５月12日(月)締め切りました" class="js_hvr-btn" /></a></li>
-    <li><a href="./gansho/" target="_blank"><img src="img/top/main_test70.jpg" alt="5/12(月)クレジットカード 出願締切 出願締切日" class="js_hvr-btn" /></a></li>>
-    <li><img src="img/top/main_test04.jpg" alt="合格通知について" /></li>
-    <li><img src="img/top/main_test22.jpg" alt="検定試験申込み" /></li->
-    <li><img src="img/top/main_notest01.jpg" alt="食生活アドバイザー®" /></li>
-    <li><img src="img/top/main_notest02.jpg" alt="家庭で・・・" /></li>
-    <li><img src="img/top/main_notest03.jpg" alt="学校など教育現場で・・・" /></li>
-    <li><img src="img/top/main_notest04.jpg" alt="医療・福祉・介護の施設で・・・" /></li>
-    <li><img src="img/top/main_notest05.jpg" alt="飲食店で・・・" /></li>
-    <li><img src="img/top/main_notest06.jpg" alt="スーパーやデパートで・・・" /></li>
-    <li><a href="https://shoku-ad.jp/academy/" target="_blank"><img src="img/top/shokuad_academy_20250712.jpg" alt="食アド 料理Academy" class="js_hvr-btn" /></a></li>
-    -->
+    <!--
+      20261215
+      <li><img src="./img/top/20261126_gouhi.png" alt="合否通知について 合否通知は12月15日(火) 発送いたします | FLAネットワーク協会"></li>
+      20261016
+      <li><a href="./juken/" target="_blank"><img src="./img/top/20261008_moushikomi.png" alt="食生活アドバイザー🄬 第56回11月検定 受験申込み 10/5(月)締め切りました | FLAネットワーク協会"></a></li>
+      20261008
+      <li><a href="./juken/" target="_blank"><img src="./img/top/20260925_credit.png" alt="10/5(月) クレジットカード 出願締切日 | FLAネットワーク協会"></a></li>
+      <li><a href="./juken/" target="_blank"><img src="./img/top/20260925_haraikomi.png" alt="払込取扱票によるお申し込みは終了しました。 | FLAネットワーク協会"></a></li>
+      20260914
+      <li><a href="./juken/" target="_blank"><img src="./img/top/20260901_haraikomi.png" alt="払込取扱票請求 締切間近 9/14(月)16:00まで"></a></li>
+      202600901
+      <li><a href="./juken/" target="_blank"><img src="./img/top/20260730_moushikomi.png" alt="食アド® 第56回11月検定 受験申込み受付中"></a></li>
+      20260820
+      <li><a href="./pdf/20260803_toriatukaihyou.pdf" target="_blank"><img src="./img/top/20260803_toriatukaihyou.png" alt="専用のらい込取扱票は8月下旬より発送いたします。 | FLAネットワーク協会"></a></li>
+      202608
+      <li><img src="./img/top/20260721_gouhi.png" alt="食アド® 料理academy 2026.07.11(土)東京開催 | FLAネットワーク協会"></li>
+      20260709
+      <li><a href="https://shoku-ad.jp/schedule/" target="_blank"><img src="./img/top/20260608_Academy.jpg" alt="食アド® 料理academy 2026.07.11(土)東京開催 | FLAネットワーク協会" /></a></li>
+      20260629
+      <li><a href="https://shoku-ad.jp/loadmap1/" target="_blank"><img src="./img/top/20260313_1kyu_road.png" alt="食アド®1級合格の道のり | FLAネットワーク協会" /></a></li>
+      20260601
+      <li><a href="./pdf/20260519_moushikomi.pdf" target="_blank"><img src="./img/top/20260519_moushikomi_1.png" alt="受験申込み 5/15(金)締め切りました | FLAネットワーク協会" /></a></li>
+      20260403
+      <li><a href="https://shoku-ad.jp/schedule/" target="_blank"><img src="./img/top/20260122_hA_Academy_202604.jpg" alt="食アド® 料理academy | FLAネットワーク協会" /></a></li>
+      20260303
+      <li><a href="./juken/" target="_blank"><img src="./img/top/20260202_moushikomi.png" alt="食生活アドバイザー刷新 1級検定創設 | FLAネットワーク協会" /></a></li>
+      20251125
+      <li><a href="./shoseki/past.html"><img src="img/top/20251007_kakomon.jpg" alt="科目別過去問題集で合格率アップ | FLAネットワーク協会" /></a></li>
+      <li><a href="https://shoku-ad.jp/kentei1/" target="_blank"><img src="img/top/20250626_kentei.png" alt="食生活アドバイザー1級 | FLAネットワーク協会" /></a></li>
+      20251014
+      <li><a href="./juken/"><img src="img/top/20251007_moushikomi.jpg" alt="10/6(月) クレジットカード 出願締切日 | FLAネットワーク協会" /></a></li>
+      20251007
+      <li><a href="./pass/"><img src="img/top/20250908_item.jpg" alt="合格のための３アイテム | FLAネットワーク協会" /></a></li>
+      <li><a href="./juken/"><img src="img/top/20250926_main_credit.jpg" alt="10/6(月) クレジットカード 出願締切日 | FLAネットワーク協会" /></a></li>
+      <li><a href="./gansho/"><img src="img/top/main_test30.jpg" alt="払込取扱票によるお申込みは終了しました。 | FLAネットワーク協会" /></a></li>
+      20250916
+      <li><a href="./gansho/"><img src="img/top/20250902_gansyo.jpg" alt="食生活アドバイザー🄬 第54回11月検定 願書請求締切間近 | FLAネットワーク協会" /></a></li>
+      <li><a href="./juken/"><img src="img/top/20250729_juken.jpg" alt="食生活アドバイザー🄬 第54回11月検定 受験申込受付開始 | FLAネットワーク協会" /></a></li>
+      20250908 <li><a href="https://shoku-ad.jp/schedule/" target="_blank"><img src="img/top/semi202507_9event4.jpg" alt="食アド 夏季・秋季イベント情報" /></a></li>
+      <li><a href="./gansho/"><img src="img/top/20250729_gansyo.jpg" alt="食生活アドバイザー🄬 第54回11月検定 願書請求受付開始 | FLAネットワーク協会" /></a></li>
+      <li><img src="img/top/20250715_gouhi.jpg" alt="合否通知の未着問い合わせ期間は7/28(月)・7/29(火)発送いたします。" /></li>
+      <li><a href="/juken/index.html" target="_blank"><img src="img/top/20250624_gouhi.jpg" alt="合否通知については2025.7.14発送いたします。" /></a></li>
+      <li><a href="./juken/" target="_blank"><img src="img/top/main_test72.jpg" alt="食生活アドバイザー 第53回6月検定受験申込５月12日(月)締め切りました" /></a></li>
+      <li><a href="./gansho/" target="_blank"><img src="img/top/main_test70.jpg" alt="5/12(月)クレジットカード 出願締切 出願締切日" /></a></li>>
+      <li><img src="img/top/main_test04.jpg" alt="合格通知について" /></li>
+      <li><img src="img/top/main_test22.jpg" alt="検定試験申込み" /></li->
+      <li><img src="img/top/main_notest01.jpg" alt="食生活アドバイザー®" /></li>
+      <li><img src="img/top/main_notest02.jpg" alt="家庭で・・・" /></li>
+      <li><img src="img/top/main_notest03.jpg" alt="学校など教育現場で・・・" /></li>
+      <li><img src="img/top/main_notest04.jpg" alt="医療・福祉・介護の施設で・・・" /></li>
+      <li><img src="img/top/main_notest05.jpg" alt="飲食店で・・・" /></li>
+      <li><img src="img/top/main_notest06.jpg" alt="スーパーやデパートで・・・" /></li>
+      <li><a href="https://shoku-ad.jp/academy/" target="_blank"><img src="img/top/shokuad_academy_20250712.jpg" alt="食アド 料理Academy" /></a></li>
+      -->
 
-  </ul>
+    </ul>
+    </div>
   <div id="top_news">
    <p class="top_news_tit">WHAT'S NEW</p>
    <dl id="top_news_list" class="">
@@ -217,6 +251,7 @@ if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('
    </dl>
   </div>
  </div>
+
  <!-- top_main end -->
 
 
@@ -250,7 +285,7 @@ if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('
 
 <!--重要なお知らせ -->
    <!--top_attention start->
-   <p class="top_attention"><a href="./pdf/oshirase0614.pdf" target="_blank" class="js_hvr-btn">重要なお知らせ</a></p>
+   <p class="top_attention"><a href="./pdf/oshirase0614.pdf" target="_blank">重要なお知らせ</a></p>
    <!--top_attention end-->
 
 <!--フォームここから-->
@@ -366,7 +401,7 @@ if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('
 
       <!--juken_banner start -->
       <ul id="juken_banner" class="cb">
-        <li><a href="https://shoku-ad.jp/" target="_blank"><img src="img/top/bn_syokuad_club07_20240610.png" alt="食アド倶楽部" class="btnover" /></a></li>
+        <li><a href="https://shoku-ad.jp/" target="_blank"><img src="img/top/bn_syokuad_club07_20240610.png" alt="食アド倶楽部"></a></li>
       </ul>
 
 
@@ -374,29 +409,29 @@ if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('
 			<!-- 食アド会員関連 イベント関連 申込方法について-->
 			<!--
 			<ul id="juken_banner" class="cb">
-        <li><a href="https://shoku-ad.jp/member-event/" target="_blank"><img src="img/top/bn_kaiin-event02.jpg" width="951" height="60" alt="食アド会員関連・イベント関連の『申込方法』について" class="btnover" /></a></li>
+        <li><a href="https://shoku-ad.jp/member-event/" target="_blank"><img src="img/top/bn_kaiin-event02.jpg" width="951" height="60" alt="食アド会員関連・イベント関連の『申込方法』について"></a></li>
       </ul>
       <ul id="juken_banner" class="cb">
-        <li><a href="https://flanet.jp/application_form/form_c" target="_blank"><img src="img/top/bn_kaiin-event03.jpg" width="951" height="80" alt="食アド会員入会申込み・イベント参加申込み" class="btnover" /></a></li>
+        <li><a href="https://flanet.jp/application_form/form_c" target="_blank"><img src="img/top/bn_kaiin-event03.jpg" width="951" height="80" alt="食アド会員入会申込み・イベント参加申込み"></a></li>
       </ul>
 			-->
 
 			<!--食アド倶楽部　サイズ変更後位置移動20221017 20221223リンク先変更-->
       <!--
       <ul id="juken_banner" class="cb">
-        <li><a href="https://shoku-ad.jp/" target="_blank"><img src="img/top/bn_syokuad_club05.jpg" width="951" height="250" alt="食アド倶楽部" class="btnover" /></a></li>
+        <li><a href="https://shoku-ad.jp/" target="_blank"><img src="img/top/bn_syokuad_club05.jpg" width="951" height="250" alt="食アド倶楽部"></a></li>
       </ul>
 			-->
 			
 			<!-- 食アドAcademy20221223非表示に(その時に下記リンク先から/club2022がない状態へリンクするように変更されていた)
       <ul id="juken_banner" class="cb">
-        <li><a href="https://shoku-ad.jp/club2022/academy/" target="_blank"><img src="img/top/bn_syokuad_academy.jpg" width="951" height="170" alt="食アドAcademy" class="btnover" /></a></li>
+        <li><a href="https://shoku-ad.jp/club2022/academy/" target="_blank"><img src="img/top/bn_syokuad_academy.jpg" width="951" height="170" alt="食アドAcademy"></a></li>
       </ul>
 		-->
  
 <!--重要なお知らせ MOTO->
    <!--top_attention start->
-   <p class="top_attention"><a href="pdf/oshirase20220901.pdf" class="js_hvr-btn">重要なお知らせ</a></p>
+   <p class="top_attention"><a href="pdf/oshirase20220901.pdf">重要なお知らせ</a></p>
    <!--top_attention end-->
 
    <!--top_box2 start-->
@@ -433,13 +468,13 @@ if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('
 <!--前回の団体受験バナーから持ってきたソース使用　w951の食アド倶楽部バナーへの差替え サイズ変更後　旧位置20221014まで->
       <!--juken_banner start ->
       <ul id="juken_banner" class="cb">
-        <li><a href="./event/index.html" target="_blank"><img src="img/top/bn_syokuad_club02.jpg" width="951" height="200" alt="食アド倶楽部" class="btnover" /></a></li>
+        <li><a href="./event/index.html" target="_blank"><img src="img/top/bn_syokuad_club02.jpg" width="951" height="200" alt="食アド倶楽部"></a></li>
       </ul>
       <!--juken_banner end -->
 
 <!----チャレンジユーキャン-->
    <!--top_attention start->
-   <p class="top_ucan"><a href="https://www.u-can.co.jp/challenge/2023/eating-habits.html" target="_blank" class="js_hvr-btn"><img src="img/top/youcan_img2023.png" width="302" height="53" alt="チャレンジユーキャン2023"/></a></p>
+   <p class="top_ucan"><a href="https://www.u-can.co.jp/challenge/2023/eating-habits.html" target="_blank"><img src="img/top/youcan_img2023.png" width="302" height="53" alt="チャレンジユーキャン2023"/></a></p>
    <!--top_attention end-->
 
    <!--top_box3 start-->
@@ -482,13 +517,13 @@ if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('
 
 
    <!--syoku_ado start リニューアル時の周りがグリーンのsyoku_ado_logo.png使用時->
-   <p class="syoku_ado"><a href="./event/index.html" class="js_hvr-btn"><img src="img/top/syoku_ado_logo.png" alt="食アド倶楽部"/></a></p>
+   <p class="syoku_ado"><a href="./event/index.html"><img src="img/top/syoku_ado_logo.png" alt="食アド倶楽部"/></a></p>
    <!--syoku_ado end-->
 <br />
 <!--前回の団体受験バナーから持ってきたソース使用　w951の食アド倶楽部バナーへの差替え　サイズ変更前->
       <!--juken_banner start ->
       <ul id="juken_banner" class="cb">
-        <li><a href="./event/index.html" target="_blank"><img src="img/top/bn_syokuad_club.jpg" width="951" height="99" alt="食アド倶楽部" class="btnover" /></a></li>
+        <li><a href="./event/index.html" target="_blank"><img src="img/top/bn_syokuad_club.jpg" width="951" height="99" alt="食アド倶楽部"></a></li>
       </ul>
       <!--juken_banner end -->
 
@@ -504,13 +539,6 @@ if ((navigator.userAgent.indexOf('iPhone') > 0) || navigator.userAgent.indexOf('
 
 </div>
 
-<!--トップページカウンター-->
-<img src="http://www.flanet.jp/daycount12/daycount.cgi?gif" width="0" height="0" border="0" alt="all"> <img src="http://www.flanet.jp/daycount12/daycount.cgi?today" width="0" height="0" border="0" alt="today"> <img src="http://www.flanet.jp/daycount12/daycount.cgi?yes" width="0" height="0" border="0" alt="yes">
-<!---->
-
-<!--全ページカウンター-->
-<img src="http://www.flanet.jp/daycount11/daycount.cgi?gif" width="0" height="0" border="0" alt="all"> <img src="http://www.flanet.jp/daycount11/daycount.cgi?today" width="0" height="0" border="0" alt="today"> <img src="http://www.flanet.jp/daycount11/daycount.cgi?yes" width="0" height="0" border="0" alt="yes">
-<!---->
 
 <!--shinobi1--><script type="text/javascript" src="//xa.shinobi.jp/ufo/190796400"></script><noscript><a href="//xa.shinobi.jp/bin/gg?190796400" target="_blank"><img src="//xa.shinobi.jp/bin/ll?190796400" border="0"></a><br><span style="font-size:9px"><img style="margin:0;vertical-align:text-bottom;" src="//img.shinobi.jp/tadaima/fj.gif" width="19" height="11"> </span></noscript><!--shinobi2-->
 

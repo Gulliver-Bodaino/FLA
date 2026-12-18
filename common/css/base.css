@@ -189,14 +189,20 @@ tr.red td{font-weight:500; color: #cb1f28 !important;}
 .js_hvr-btn,
 .js_link-box,
 .js_hvr-btn_wrp >*,
-.js_link-box_wrp >*,
-.link_btn{cursor:pointer;}
+.js_link-box_wrp >*{cursor:pointer;}
 .js_hvr-btn:hover,
 .js_hvr-btn a:hover,
 .js_hvr-btn_wrp a:hover,
 .js_link-box:hover,
 .js_link-box a:hover,
 .js_link-box_wrp a:hover{text-decoration:none;}
+
+.vegetable_sp .vegetable_sp_btn li:hover,
+#juken_banner li:hover,
+.top_box2_list li:hover{
+	opacity: 0.5;
+	transition: opacity 0.3s;
+}
 
 
 /* layout
@@ -367,16 +373,6 @@ display:-ms-flexbox;
 	.layout_box4 > .blank,
 	.layout_box3 > .blank{display: none;}
 	
-	.layout6 > * .link_btn,
-	.layout5 > * .link_btn,
-	.layout4 > * .link_btn,
-	.layout3 > * .link_btn,
-	.layout2 > * .link_btn,
-	.layout_box6 > * .link_btn,
-	.layout_box5 > * .link_btn,
-	.layout_box4 > * .link_btn,
-	.layout_box3 > * .link_btn,
-	.layout_box2 > * .link_btn{margin-bottom: 0;}
 
 	.btm_licens p.sm_w80{
 		width:80px;
@@ -412,4 +408,22 @@ display:-ms-flexbox;
   bottom: 20px;
   position: fixed;
 	z-index: 10;
+}
+
+
+/* スマホメニュー(スマホ幅のみ) */
+@media (max-width: 640px) {
+  #sp_navi_box { display: none; }
+  #sp_navi_box.is-open { display: block; overflow: visible; }
+}
+
+/* ページトップボタン */
+#pagetop {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+#pagetop.is-show {
+  opacity: 1;
+  visibility: visible;
 }

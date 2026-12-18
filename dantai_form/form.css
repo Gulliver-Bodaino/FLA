@@ -95,16 +95,4 @@ form .regal_checl {
 	opacity: 0.6;
 	transition: opacity 0.5s;
 }
-.link_btn {
-	font-size: 18px;
-	color: #fff;
-	line-height: 100%;
-	text-decoration: none;
-	margin: 0 10px 10px 10px;
-	padding: 10px 70px;
-	border: none;
-	display: inline-block;
-	background: #949494 url(../../img/link_btn_img.png) no-repeat 97% 50%;
-	cursor: pointer;
-}
 .w95p{width:95%;}
