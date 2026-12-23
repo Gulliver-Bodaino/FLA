@@ -9,7 +9,7 @@
 <title>食生活アドバイザー®【公式HP】</title>
 <link rel="stylesheet" type="text/css" href="common/css/import.css" media="all" />
 <link rel="stylesheet" type="text/css" href="./common/css/add_style.css?v_20261216" media="all" />
-<link rel="stylesheet" type="text/css" href="./common/css/inpage.css?v_20260715">
+<link rel="stylesheet" type="text/css" href="./common/css/inpage.css?v_20261223">
 <script type="text/javascript" src="common/js/common.js" charset="utf-8"></script>
 
 <script type="text/javascript">
@@ -29,26 +29,36 @@ document.addEventListener('DOMContentLoaded', function () {
   var count = items.length;
   if (count < 2) { if (count === 1) items[0].classList.add('is-active'); return; }
 
-  var interval = 6000;   // 切り替え間隔(ミリ秒)
+  var interval = 6000;
+  var threshold = 50;
   var index = 0, timer;
+  var startX = 0, startY = 0;
 
   items[0].classList.add('is-active');
 
   function show(i) {
     items[index].classList.remove('is-active');
-    index = (i + count) % count;       // 最後の次は1枚目へ
+    index = (i + count) % count;
     items[index].classList.add('is-active');
   }
-  function start() { stop(); timer = setInterval(function () { show(index + 1); }, interval); }
-  function stop()  { clearInterval(timer); }
+  function start() { clearInterval(timer); timer = setInterval(function () { show(index + 1); }, interval); }
+
+  list.addEventListener('touchstart', function (e) {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  list.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - startX;
+    var dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) < threshold || Math.abs(dx) < Math.abs(dy)) return;
+    show(dx < 0 ? index + 1 : index - 1);
+    start();
+  }, { passive: true });
 
   start();
-  list.addEventListener('mouseenter', stop);
-  list.addEventListener('mouseleave', start);
 });
 </script>
-
-
 </head>
 <body>
 <div id="wrapper"><a name="page_top" id="page_top"></a>
@@ -60,22 +70,17 @@ document.addEventListener('DOMContentLoaded', function () {
  </div>
  <!-- header end -->
 
-
- 
-
-
  <!-- top_main start -->
   <div class="cont_flex">
     <div class="slider">
       <ul class="slider__list">
 
       <!--　試験期間あり start -->
-      <li><a href="./pdf/20261216_maintenance.pdf" target="_blank"><img src="./img/top/20261026_maintenance.png" alt="サーバーメンテナンス中のお申し込みを中止しております | FLAネットワーク協会"></a></li>
-
-      <!-- 一時停止
       <li><a href="./juken/"><img src="./img/top/main_img01.jpg" alt="個人受験　食生活のライセンス | FLAネットワーク協会"></a></li>
       <li><a href="./dantai/"><img src="./img/top/main_img02.jpg" alt="団体受験『一括受験』 | FLAネットワーク協会"></a></li>
       <li><a href="./shoseki/"><img src="./img/top/main_img04.jpg" alt="書籍　『食生活学』のバイブル | FLAネットワーク協会"></a></li>
+
+      <!-- 一時停止
       <li><a href="./shoseki/past.html" target="_blank"><img src="./img/top/20261002_lastspurt.jpg" alt="検定に向けたラストスパートに | FLAネットワーク協会"></a></li>
       <li><img src="./img/top/20260907_1stgrade.png" alt="食アド1級に挑戦します！ | FLAネットワーク協会"></li>
       <li><a href="https://shoku-ad.jp/kentei1/" target="_blank"><img src="./img/top/20260303_1stgrade.jpg" alt="食生活アドバイザー刷新 1級検定創設 | FLAネットワーク協会" /></a></li>
@@ -85,6 +90,10 @@ document.addEventListener('DOMContentLoaded', function () {
       <li><a href="./pass"><img src="./img/top/main_img03.jpg" alt="合格講座　効率派の『速習コース』じっくり派の『通学コース』 | FLAネットワーク協会" /></a></li>
       <li><a href="./shoseki/past.html"><img src="./img/top/main_img05.jpg" alt="対策問題集　合格への『パスポート』 | FLAネットワーク協会" /></a></li>
       <li><a href="./academy/"><img src="./img/top/main_img06.jpg" alt="食アドAcademy　『食生活の知識』をさらに高めたい方へ | FLAネットワーク協会" /></a></li>
+
+
+      メンテナンス用
+      <li><a href="./pdf/20261216_maintenance.pdf" target="_blank"><img src="./img/top/20261026_maintenance.png" alt="サーバーメンテナンス中のお申し込みを中止しております | FLAネットワーク協会"></a></li>
       -->
       
       <!--　試験期間あり start -->
