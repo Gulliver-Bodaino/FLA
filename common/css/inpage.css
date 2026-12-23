@@ -255,8 +255,8 @@ sub{top:.5ex;}
 .vegetable_sp{ border: 1px solid #E50012; text-align: center; padding: 15px 20px; margin-bottom: 30px;}
 .vegetable_sp .vegetable_sp_btn{display: flex; justify-content: center;}
 .vegetable_sp .vegetable_sp_btn li{margin: 0 15px;}
-.vegetable_sp .vegetable_sp_btn a{display: block; padding: 15px 20px; min-width: 200px; position: relative; background: #E50012;color: #fff; line-height: 1.2; font-size: 13px; letter-spacing: 2px; position: relative;}
-.vegetable_sp .vegetable_sp_btn a::after{content:"";position:absolute;top:50%;margin-top:-2px;right:15px;width:6px;height:6px; border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg); z-index:1; transition: 0.5s;}
+.vegetable_sp .vegetable_sp_btn a{display: block; padding: 15px 20px; min-width: 160px; position: relative; background: #E50012;color: #fff; line-height: 1.2; font-size: 13px; letter-spacing: 2px; position: relative;}
+.vegetable_sp .vegetable_sp_btn a::after{content:"";position:absolute;top:46%;margin-top:-2px;right:15px;width:6px;height:6px; border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg); z-index:1; transition: 0.5s;}
 .syoku_ado {background-color: #86D40D; color: #fff; text-align: center; padding: 20px 20px; margin-top: 30px;}
 /* 211203 add end*/
 
